@@ -4,7 +4,7 @@
 <meta charset='UTF-8'>
 <meta name='author' content='Aaron S.'>
 <meta name='description' property='description' content='AI blog & portfolio website, containing JS/CSS projects, a gallery, an AI/technology blog, and more.'>
-<meta name='viewport' content='initial-scale=1, width=device-width'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
 <link rel='icon' type='image/x-icon' href='favicon.png'>
 <title>Inimitable Development</title>
 <meta name='og:url' property='og:url' content='https://inimitable.dev'>
@@ -20,34 +20,132 @@
 <meta name='twitter:image:alt' content='Inimitable Development logo graphic, consisting of three smaller images: a general logo, a fingerprint, and an abstract comic book landscape'>
 <link rel='stylesheet' type='text/css' href='inimitdev.css'>
 <script src='inimitdev.js' defer></script>
-</head>
-<nav class="sideWindow" style='min-width: 896px'>
- <span class="openSW">
-  <a onclick="openPane()">
-   <svg width="30" height="19">
-    <line x1="30" y1="1.5" y2="1.5" stroke="black" stroke-width="3"/>
-    <line x1="30" y1="9.5" y2="9.5" stroke="black" stroke-width="3"/>
-    <line x1="30" y1="17.5" y2="17.5" stroke="black" stroke-width="3"/>
-   </svg>
-  </a>
- </span>
- <ul class="listSW">
-  <li><a href="https://inimitable.dev" style="font-family: consolas">Inimitable Development</a></li>
-  <li><a class='navLinks' href="blog.html">Blog</a></li>
-  <li><a class='navLinks' href="feats.html">Feats</a></li>
-  <li><a class='navLinks' href="gallery.html">Gallery</a></li>
-  <li><a class='navLinks' href="about.html">About</a></li>
- </ul>
-</nav>
 
-<div class="sideSW" id="thirdSW">
- <a class="closeButton" onclick="closePane()">&#10008</a>
- <a class='commonLinks' href="https://inimitable.dev" style='color: rgb(0,56,168)'>Inimitable</a>
- <a class='commonLinks' href="blog.html">Blog</a>
- <a class='commonLinks' href="feats.html">Feats</a>
- <a class='commonLinks' href="gallery.html">Gallery</a>
- <a class='commonLinks' href="about.html">About</a>
-</div>
+<style>
+  .inim-nav-wrap, .inim-nav-wrap * {
+    box-sizing: border-box;
+  }
+  .inim-nav-wrap {
+    position: sticky;
+    top: 12px;
+    z-index: 200;
+    max-width: 1120px;
+    margin: 14px auto 24px;
+    padding: 0 14px;
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+  .inim-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: 16px;
+    background: rgba(15, 23, 42, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
+  }
+  .inim-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #f8fafc;
+    text-decoration: none;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .inim-brand-mark {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    transform: rotate(45deg);
+    background: linear-gradient(135deg, #38bdf8, #fbbf24);
+    flex-shrink: 0;
+  }
+  .inim-toggle {
+    display: none;
+    background: rgba(255, 255, 255, 0.08);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .inim-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .inim-links a {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 10px;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+  .inim-links a:hover {
+    background: rgba(255, 255, 255, 0.09);
+    color: #ffffff;
+  }
+  .inim-links a.is-palette {
+    background: rgba(56, 189, 248, 0.16);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    font-weight: 600;
+  }
+  @media (max-width: 680px) {
+    .inim-toggle { display: inline-block; }
+    .inim-links {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .inim-links.is-open { display: flex; }
+  }
+</style>
+</head>
+
+<body>
+<header class="inim-nav-wrap">
+  <nav class="inim-nav" aria-label="Primary Navigation">
+    <a class="inim-brand" href="main.html">
+      <span class="inim-brand-mark" aria-hidden="true"></span>
+      <span>Inimitable Development</span>
+    </a>
+
+    <button
+      class="inim-toggle"
+      type="button"
+      aria-expanded="false"
+      onclick="const m=this.nextElementSibling; const open=m.classList.toggle('is-open'); this.setAttribute('aria-expanded', open);"
+    >
+      Menu
+    </button>
+
+    <ul class="inim-links">
+      <li><a href="main.html">Main</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="feats.html">Feats</a></li>
+      <li><a href="vfxtoolkit/" class="is-palette">Aaron&rsquo;s VFX Palette</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+</header>
 
 <h1 style='font-family: ink free'>Inimitable Development</h1>
 
@@ -77,4 +175,5 @@
  <a href='https://www.instagram.com/succincthealth' target='_blank' rel='noopener'><button class='footerBtn'>Instagram</button></a>
 </div>
 <br><br><br>
+</body>
 </html>
