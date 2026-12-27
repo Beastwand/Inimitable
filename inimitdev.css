@@ -345,8 +345,7 @@ h2:hover {color: #b0ab1e}
 }
 
 .inim-nav-wrap {
-  position: sticky;
-  top: 12px;
+  position: relative;
   z-index: 200;
   max-width: 1120px;
   margin: 14px auto 24px;
