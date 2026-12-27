@@ -336,3 +336,62 @@ h2:hover {color: #b0ab1e}
 }
 /* background text2 */
 
+.palimpsest-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #f6e8cb url('/palimpsest/parchment.jpg') center / cover no-repeat;
+  box-shadow: 0 1px 2px rgba(92, 64, 28, 0.12), inset 0 0 0 1px rgba(184, 151, 99, 0.45);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  line-height: 1;
+  text-decoration: none;
+  transition: box-shadow 150ms ease;
+}
+
+.palimpsest-pill:hover {
+  box-shadow: 0 1px 2px rgba(92, 64, 28, 0.12), inset 0 0 0 1px rgba(143, 109, 58, 0.7);
+}
+
+.palimpsest-pill-inner {
+  display: inline-flex;
+  align-items: center;
+  user-select: none;
+}
+
+.palimpsest-pill img {
+  display: block;
+  width: auto;
+  object-fit: contain;
+}
+
+.palimpsest-p { height: 17px; margin-right: 0.5px; }
+.palimpsest-i { height: 16.5px; margin: 0 1px 0 2px; }
+.palimpsest-q { height: 17px; }
+
+.palimpsest-text {
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: #17120e;
+  transform: translateY(0.5px);
+}
+
+.palimpsest-underline {
+  position: absolute;
+  bottom: 0;
+  left: 8px;
+  right: 8px;
+  height: 1.5px;
+  border-radius: 999px;
+  background-image: linear-gradient(90deg, #22c55e, #0ea5e9, #6366f1, #d946ef, #dc2626);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+
+.palimpsest-pill:hover .palimpsest-underline {
+  opacity: 0.9;
+}
