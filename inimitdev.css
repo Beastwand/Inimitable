@@ -453,13 +453,6 @@ h2:hover {color: #b0ab1e}
   font-size: 12px;
   line-height: 1;
   text-decoration: none;
-  transition: box-shadow 150ms ease;
-}
-
-.inim-links a.palimpsest-pill:hover {
-  background: #f6e8cb url('parchment.jpg') center / cover no-repeat;
-  color: #17120e;
-  box-shadow: 0 1px 2px rgba(92, 64, 28, 0.12), inset 0 0 0 1px rgba(143, 109, 58, 0.75);
 }
 
 .palimpsest-pill-inner {
@@ -486,20 +479,7 @@ h2:hover {color: #b0ab1e}
 }
 
 .palimpsest-underline {
-  position: absolute;
-  bottom: 0;
-  left: 8px;
-  right: 8px;
-  height: 1.5px;
-  border-radius: 999px;
-  background-image: linear-gradient(90deg, #22c55e, #0ea5e9, #6366f1, #d946ef, #dc2626);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 150ms ease;
-}
-
-.inim-links a.palimpsest-pill:hover .palimpsest-underline {
-  opacity: 0.9;
+  display: none;
 }
 
 @media (max-width: 680px) {
