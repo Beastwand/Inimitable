@@ -336,15 +336,119 @@ h2:hover {color: #b0ab1e}
 }
 /* background text2 */
 
-.palimpsest-pill {
+/* =========================================================
+   Master Navigation + PalimpsestIQ Pill (inimitable.dev)
+   ========================================================= */
+.inim-nav-wrap,
+.inim-nav-wrap * {
+  box-sizing: border-box;
+}
+
+.inim-nav-wrap {
+  position: sticky;
+  top: 12px;
+  z-index: 200;
+  max-width: 1120px;
+  margin: 14px auto 24px;
+  padding: 0 14px;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.inim-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
+}
+
+.inim-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #f8fafc;
+  text-decoration: none;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.inim-brand-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.inim-toggle {
+  display: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.inim-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.inim-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 10px;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.inim-links a:not(.palimpsest-pill):hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+}
+
+.inim-links a.is-toolkit {
+  font-weight: 700;
+}
+
+.inim-rainbow-text {
+  background: linear-gradient(90deg, #fb7185, #fbbf24, #34d399, #38bdf8, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* PalimpsestIQ parchment & stacked-book pill (images in main directory) */
+.inim-links a.palimpsest-pill {
   position: relative;
   display: inline-flex;
   align-items: center;
   overflow: hidden;
   padding: 5px 10px;
   border-radius: 8px;
-  background: #f6e8cb url('/palimpsest/parchment.jpg') center / cover no-repeat;
+  background: #f6e8cb url('parchment.jpg') center / cover no-repeat;
   box-shadow: 0 1px 2px rgba(92, 64, 28, 0.12), inset 0 0 0 1px rgba(184, 151, 99, 0.45);
+  color: #17120e;
   font-family: Inter, system-ui, -apple-system, sans-serif;
   font-size: 12px;
   line-height: 1;
@@ -352,8 +456,10 @@ h2:hover {color: #b0ab1e}
   transition: box-shadow 150ms ease;
 }
 
-.palimpsest-pill:hover {
-  box-shadow: 0 1px 2px rgba(92, 64, 28, 0.12), inset 0 0 0 1px rgba(143, 109, 58, 0.7);
+.inim-links a.palimpsest-pill:hover {
+  background: #f6e8cb url('parchment.jpg') center / cover no-repeat;
+  color: #17120e;
+  box-shadow: 0 1px 2px rgba(92, 64, 28, 0.12), inset 0 0 0 1px rgba(143, 109, 58, 0.75);
 }
 
 .palimpsest-pill-inner {
@@ -392,6 +498,19 @@ h2:hover {color: #b0ab1e}
   transition: opacity 150ms ease;
 }
 
-.palimpsest-pill:hover .palimpsest-underline {
+.inim-links a.palimpsest-pill:hover .palimpsest-underline {
   opacity: 0.9;
+}
+
+@media (max-width: 680px) {
+  .inim-toggle { display: inline-block; }
+  .inim-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .inim-links.is-open { display: flex; }
 }
