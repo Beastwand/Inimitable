@@ -23,37 +23,52 @@
  <meta name="google-adsense-account" content="ca-pub-3015237569865179">
 </head>
 
-<!-- Site navigation begin -->
-<nav class="sideWindow">
- <span class="openSW">
-  <a onclick="openPane()">
-   <svg width="30" height="19">
-    <line x1="30" y1="1.5" y2="1.5" stroke="black" stroke-width="3"/>
-    <line x1="30" y1="9.5" y2="9.5" stroke="black" stroke-width="3"/>
-    <line x1="30" y1="17.5" y2="17.5" stroke="black" stroke-width="3"/>
-   </svg>
-  </a>
- </span>
- <ul class="listSW">
-  <li><a href="https://inimitable.dev" style="font-family: consolas">Inimitable Development</a></li>
-  <li><a class='navLinks' href="blog.html">Blog</a></li>
-  <li><a class='navLinks' href="feats.html">Feats</a></li>
-  <li><a class='navLinks' href="gallery.html">Gallery</a></li>
-  <li><a class='navLinks' href="about.html">About</a></li>
- </ul>
-</nav>
- 
-<div class="sideSW" id="thirdSW">
- <a class="closeButton" onclick="closePane()">&#10008;</a>
- <a class='commonLinks' href="https://inimitable.dev" style='color: rgb(0,56,168)'>Inimitable</a>
- <a class='commonLinks' href="blog.html">Blog</a>
- <a class='commonLinks' href="feats.html">Feats</a>
- <a class='commonLinks' href="gallery.html">Gallery</a>
- <a class='commonLinks' href="about.html">About</a>
-</div>
-<!-- Site navigation2 -->
+<header class="inim-nav-wrap">
+  <nav class="inim-nav" aria-label="Primary Navigation">
+    <a class="inim-brand" href="./">
+      <img class="inim-brand-logo" src="favicon.png" alt="Inimitable Development logo">
+      <span>Inimitable Development</span>
+    </a>
 
-<a href='blog.html'><button class='blogReturn'>&#8617;ID Blog</button></a>
+    <button
+      class="inim-toggle"
+      type="button"
+      aria-expanded="false"
+      onclick="const m=this.nextElementSibling; const open=m.classList.toggle('is-open'); this.setAttribute('aria-expanded', open);"
+    >
+      Menu
+    </button>
+
+    <ul class="inim-links">
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="feats.html">Feats</a></li>
+      <li>
+        <a href="vfxtoolkit/" class="is-toolkit">
+          <span class="inim-rainbow-text">Aaron&rsquo;s VFX Toolkit</span>
+        </a>
+      </li>
+      <li>
+        <a
+          href="https://palimpsestiq.printify.me/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="PalimpsestIQ"
+          title="PalimpsestIQ — new ways of thinking"
+          class="palimpsest-pill"
+        >
+          <span aria-hidden="true" class="palimpsest-pill-inner">
+            <img src="p.png" alt="" class="palimpsest-p">
+            <span class="palimpsest-text">alimpsest</span>
+            <img src="i.png" alt="" class="palimpsest-i">
+            <img src="q.png" alt="" class="palimpsest-q">
+          </span>
+        </a>
+      </li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+</header>
+<a class="blogReturn" href="blog.html">&#8617; ID Blog</a>
 
 <p style='font-size: 2.5rem; font-family: Quantico'>Foundational Approaches to Keen Text Prompts</p><p style='font-family: Quantico'>Aaron S. | &#128197; Jan 30, 2023<br>updated Feb 21, 2023</p><br>
 
