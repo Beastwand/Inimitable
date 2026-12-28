@@ -118,10 +118,11 @@ a.blogReturn:link,
 a.blogReturn:visited,
 a.blogReturn:active{
  position: static;
- display: inline-flex;
+ display: flex;
+ width: fit-content;
  align-items: center;
  gap: 6px;
- margin: 0 auto 16px;
+ margin: 0 0 12px 14px;
  padding: 8px 14px;
  background: #f5f5fa;
  color: #000000;
@@ -133,6 +134,18 @@ a.blogReturn:active{
  font-weight: 600;
  text-decoration: none;
  transition: background-color 150ms ease, border-color 150ms ease
+}
+@media (min-width: 1050px) {
+ .blogReturn,
+ a.blogReturn,
+ a.blogReturn:link,
+ a.blogReturn:visited,
+ a.blogReturn:active{
+  position: absolute;
+  top: 88px;
+  left: max(14px, calc((100% - 1120px) / 2 + 14px));
+  margin: 0
+ }
 }
 .blogReturn:hover,
 a.blogReturn:hover{
